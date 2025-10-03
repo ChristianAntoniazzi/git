@@ -1,0 +1,15 @@
+= JavaScript: `gitweb/static/js/javascript-detection.js`
+
+Adds a `js=1` query parameter to links when JavaScript is enabled, allowing server to serve JS-enhanced views where available.
+
+== API
+
+- `fixLinks()`
+  - Walks all anchors and appends `?js=1` or `;js=1` unless already present.
+
+== Example
+
+[source,js]
+----
+window.onload = fixLinks;
+----

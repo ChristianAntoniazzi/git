@@ -1,0 +1,30 @@
+= JavaScript: `gitweb/static/js/lib/common-lib.js`
+
+Generic helpers used by `gitweb`.
+
+== API
+
+- `padLeftStr(input, width, str='\u00A0') -> string`
+  - Left-pad `input` with `str` to length `width`. `str` is treated as a single-width glyph.
+  - Example:
+
+[source,js]
+----
+padLeftStr(12, 3, '\u00A0'); // "\u00A012"
+----
+
+- `padLeft(input, width, ch='0') -> string`
+  - Left-pad stringified `input` with `ch` to length `width`.
+
+- `createRequestObject() -> XMLHttpRequest|null`
+  - Cross-browser XHR factory.
+
+- `addCssRule(selector, style)`
+  - Append a CSS rule to the first stylesheet.
+
+- `unquote(str) -> string`
+  - Unquote and unescape C-style sequences used by Git output.
+
+== Notes
+
+- Designed for legacy browser compatibility; prefers DOM APIs over innerHTML.

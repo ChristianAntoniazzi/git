@@ -1,0 +1,70 @@
+= Git CLI Reference Index
+
+The canonical documentation for Git commands lives in `Documentation/*.adoc` and via the built-in help.
+
+Ways to view docs:
+
+- `git help <command>` (e.g., `git help commit`)
+- `man git-<command>` (e.g., `man git-commit`)
+- Browse `Documentation/` sources; start with `Documentation/git.adoc`
+- Command inventory: `command-list.txt`
+
+== Common workflows (quick examples)
+
+[source,bash]
+----
+# Create a repository
+git init
+
+# Clone and work
+git clone https://example.com/repo.git
+cd repo
+
+# Stage and commit
+git add path/to/file
+git commit -m "Describe your change"
+
+# Inspect history and status
+git status
+git log --oneline --graph --decorate --all
+
+# Branching & merging
+git switch -c feature/awesome
+# ... make changes ...
+git switch main
+git merge --no-ff feature/awesome
+
+# Rebase instead of merge (optional)
+git switch feature/awesome
+git fetch origin
+git rebase origin/main
+
+# Sync with remotes
+git fetch --prune
+git pull --ff-only
+
+# Publish
+git push -u origin feature/awesome
+----
+
+== Pointers to key manpages
+
+- Top-level overview: `Documentation/git.adoc`
+- Everyday commands: `Documentation/giteveryday.adoc`
+- Revision selection: `Documentation/revisions.adoc`, `Documentation/rev-list-options.adoc`
+- Ignore files: `Documentation/gitignore.adoc`
+- Hook system: `Documentation/githooks.adoc`
+- Submodules: `Documentation/gitsubmodules.adoc`
+- Worktrees: `Documentation/git-worktree.adoc`
+- Credentials: `Documentation/gitcredentials.adoc`
+- Protocol docs: `Documentation/gitprotocol-*.adoc`
+
+== Building manpages locally (optional)
+
+Refer to `Documentation/technical/build-systems.adoc`. Typical approach:
+
+[source,bash]
+----
+make doc      # build documentation set
+make install  # install (requires permissions)
+----

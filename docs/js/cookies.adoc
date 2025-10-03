@@ -1,0 +1,19 @@
+= JavaScript: `gitweb/static/js/lib/cookies.js`
+
+Cookie helpers.
+
+== API
+
+- `setCookie(name, value, options?)`
+  - Options: `{ expires: string|number|Date, path?: string, domain?: string, secure?: boolean }`
+- `getCookie(name) -> string|null`
+- `deleteCookie(name, options?)`
+
+== Examples
+
+[source,js]
+----
+setCookie('tz', '+0000', { path: '/', expires: 365 });
+const tz = getCookie('tz');
+if (!tz) deleteCookie('tz');
+----

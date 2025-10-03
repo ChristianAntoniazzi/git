@@ -1,0 +1,53 @@
+= Rust: `contrib/libgit-rs`
+
+This crate exposes a small public surface around internal Git C entry points via `contrib/libgit-sys`.
+
+== Module overview
+
+- Module: `libgit_rs::config`
+  - Type: `ConfigSet` — in-memory cache for config-like files (e.g., `.gitmodules`, `.gitconfig`)
+
+== `ConfigSet`
+
+[source,rust]
+----
+use std::path::Path;
+use libgit_rs::config::ConfigSet;
+
+fn example() {
+    // Allocate a new, empty config cache
+    let mut cs = ConfigSet::new();
+
+    // Load one or more files; later files override earlier ones on conflict
+    cs.add_files(&[
+        Path::new("/path/to/.gitmodules"),
+        Path::new("/path/to/.gitconfig"),
+    ]);
+
+    // Typed accessors return Option<T>
+    let maybe_threads = cs.get_int("core.multiPackIndex.threads");
+    let maybe_name = cs.get_string("user.name");
+
+    // Drop impl will free native resources automatically
+}
+----
+
+=== API reference
+
+- `pub fn new() -> ConfigSet`
+  - Allocate a new cache.
+- `pub fn add_files(&mut self, files: &[&Path])`
+  - Load files into the cache; last one wins on conflicts.
+- `pub fn get_int(&mut self, key: &str) -> Option<i32>`
+  - Parse integer value for `key`; `None` if missing.
+- `pub fn get_string(&mut self, key: &str) -> Option<String>`
+  - Clone string value for `key`; `None` if missing.
+
+Resource management:
+
+- `Drop` frees underlying C allocation via `libgit_configset_free`.
+
+Notes:
+
+- `get_*` may return `None` for missing keys; invalid encodings cause a panic via `expect` in current implementation.
+- Keys follow Git config semantics (e.g., `section.key`).

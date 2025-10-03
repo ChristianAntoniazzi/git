@@ -1,0 +1,33 @@
+= JavaScript: `gitweb/static/js/blame_incremental.js`
+
+Client-side logic for the Ajax-driven `blame_incremental` view in `gitweb`.
+
+== Overview
+
+- Streams server `git blame --incremental` output via XHR and progressively updates the page.
+- Colors rows, groups lines by commit, and shows progress.
+
+== Public-ish entry point
+
+- `startBlame(blamedataUrl, projectUrlPrefix)`
+  - Sets up XHR, begins polling, initializes progress UI.
+
+== Notable helpers
+
+- `Commit(sha1)` — constructor for blame commit metadata
+- `countLines()`, `updateProgressInfo()` — progress UI
+- `handleLine(commit, group)` — DOM updates per blame group
+- `processBlameLines(lines)`, `processData(unprocessed, nextReadPos)` — parse server output
+- `handleResponse(xhr, fromTimer)`, `responseLoaded(xhr)`, `handleError(xhr)` — XHR lifecycle
+- Coloring utilities: `getColorNo`, `chooseColorNoFrom`, `findColorNo`, `fixColorsAndGroups`
+
+== Example
+
+[source,js]
+----
+startBlame('/blame-data?file=path/to/file', '/git/?p=repo;');
+----
+
+Notes:
+
+- Requires helpers from `common-lib.js` and `datetime.js` on the page.
