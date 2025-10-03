@@ -1,0 +1,23 @@
+= JavaScript: `gitweb/static/js/lib/datetime.js`
+
+Date/time parsing and formatting helpers for `gitweb`.
+
+== API
+
+- `timezoneOffset(timezoneInfo: "+/-HHMM") -> seconds`
+- `localTimezoneOffset() -> seconds`
+- `localTimezoneInfo() -> "+/-HHMM"`
+- `parseRFC2822Date(dateStr) -> epochSeconds`
+- `formatTimezoneInfo(hours, minutes=0, sep='') -> string`
+- `normalizeTimezoneInfo(tz) -> "+/-HHMM" | tz`
+- `formatDateISOLocal(epoch, tz) -> "YYYY-MM-DD HH:MM:SS +/-ZZZZ"`
+- `formatDateRFC2882(epoch, tz, padDay=false) -> "Wdy, DD Mon YYYY HH:MM:SS +/-ZZZZ"`
+
+== Example
+
+[source,js]
+----
+const tz = normalizeTimezoneInfo('local');
+const now = Math.floor(Date.now() / 1000);
+const s = formatDateISOLocal(now, tz);
+----

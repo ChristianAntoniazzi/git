@@ -1,0 +1,24 @@
+= Quickstart
+
+This quickstart summarizes common tasks and where to find detailed docs.
+
+== Build and docs
+
+- See `Documentation/technical/build-systems.adoc` for building Git.
+- Manpages: run `make doc` or use `git help <command>`.
+
+== Using the CLI
+
+See link:cli/index.adoc[CLI Index].
+
+== Using `gitweb` JS helpers
+
+Include the relevant scripts from `gitweb/static/js/` and use APIs described under link:js/common-lib.adoc[JS docs].
+
+== Using the Rust bindings
+
+Add `contrib/libgit-rs` as a path dependency in a workspace; see link:rust/libgit-rs.adoc[libgit-rs].
+
+== Python utilities
+
+Refer to link:python/import-zips.adoc[import-zips.py] and link:python/git-p4.adoc[git-p4].

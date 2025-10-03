@@ -1,0 +1,31 @@
+= Python: `contrib/fast-import/import-zips.py`
+
+A zip archive frontend for `git fast-import`. It reads one or more `.zip` files and creates a single commit on branch `refs/heads/import-zips`, then tags each import with the zip file name.
+
+== Requirements
+
+- Python ≥ 1.6 (per script check)
+- A Git repository initialized at the cwd
+
+== Quick start
+
+[source,bash]
+----
+mkdir project && cd project
+git init
+python ../contrib/fast-import/import-zips.py *.zip
+
+# Inspect results
+git log --stat import-zips
+----
+
+== Behavior
+
+- Streams each file as a blob via `git fast-import` and assembles a tree rooted at the longest common prefix of entries in the archive.
+- Creates a commit on `refs/heads/import-zips` with a message like "Imported from <zipfile>" and sets the committer timestamp from the newest entry in the archive.
+- Writes a lightweight tag named after each zip file.
+
+== Caveats
+
+- This script assumes UTF-8-safe file paths and does not attempt to fix malformed encodings.
+- Large archives are streamed as-is; ensure sufficient disk space.

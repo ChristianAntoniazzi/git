@@ -1,0 +1,34 @@
+= Python: `git-p4.py`
+
+`git p4` integrates Git with Perforce servers. The script in this repository provides commands to clone, import, and submit changes between Git and Perforce.
+
+Canonical usage is documented in the Git manpage `git-p4`. This page highlights callable functions surfaced by the script and tips for usage.
+
+== Selected functions (internal API)
+
+While primarily a CLI tool, `git-p4.py` exposes a number of functions that can be reused or referenced by advanced users and tests:
+
+- `gitConfig(key)`, `gitConfigBool(key)`, `gitConfigInt(key)`, `gitConfigList(key)`
+  - Read Git configuration values for integration behavior.
+- `p4Cmd(cmd, ...)`, `p4CmdList(cmd, ...)`, `p4_read_pipe`, `p4_write_pipe`, `p4_system` 
+  - Convenience wrappers around Perforce command invocation and I/O.
+- Branch helpers: `fullP4Ref(...)`, `shortP4Ref(...)`, `p4BranchesInGit(...)`, `originP4BranchesExist()`
+- Change utilities: `p4ChangesForPaths(...)`, `p4Where(...)`, `p4_describe(...)`, `p4_integrate(...)`
+
+These are intended for the script’s internal use; stability is not guaranteed.
+
+== Typical CLI usage
+
+[source,bash]
+----
+# Clone a depot path into a Git repository
+git p4 clone //depot/project@all project
+
+# Import new changes
+git p4 rebase
+
+# Submit local commits back to Perforce
+git p4 submit
+----
+
+See also: `Documentation/git-p4.txt` in upstream Git sources or `git help p4` if installed.

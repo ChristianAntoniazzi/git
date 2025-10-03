@@ -1,0 +1,27 @@
+= JavaScript: `gitweb/static/js/adjust-timezone.js`
+
+UI and behavior to adjust displayed timestamps to a common timezone in `gitweb`.
+
+== Key functions
+
+- `onloadTZSetup(tzDefault, tzCookieInfo, tzClassName)`
+  - Entry point; reads cookie, renders UI, applies timezone adjustments.
+- `fixDatetimeTZ(tz, tzClassName, nochange)`
+  - Rewrites RFC-2822 date strings in elements of class `tzClassName`.
+- `addChangeTZ(tzSelected, tzCookieInfo, tzClassName)`
+  - Wires up page-level click handler and attaches popup with timezone select.
+- `createChangeTZForm(fragment, tzSelected, tzCookieInfo, tzClassName)`
+  - Builds the DOM for the timezone selector.
+- `generateTZList() -> {value, descr}[]`
+- `generateTZOptions(tzSelected) -> DocumentFragment`
+- `selectTZHandler(fragment, tzCookieInfo, tzClassName) -> function`
+- `closeTZFormHandler(fragment, tzClassName) -> function`
+
+== Example
+
+[source,js]
+----
+window.onload = function () {
+  onloadTZSetup('utc', { name: 'gitweb_tz', path: '/', expires: 365 }, 'js-time')
+}
+----

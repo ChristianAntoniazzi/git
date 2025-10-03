@@ -1,0 +1,32 @@
+= Project API and Component Documentation
+
+This documentation provides a consolidated, high-level reference for public APIs and components in this repository, with practical examples and usage guidance.
+
+Scope:
+
+- Git command-line (CLI) documentation is authoritative in `Documentation/` and via `git help`. This guide adds an index and quick examples.
+- Publicly consumable components in this tree include:
+  * JavaScript helpers used by `gitweb`
+  * Rust bindings in `contrib/libgit-rs` and `contrib/libgit-sys`
+  * Python utilities (e.g., fast-import helpers)
+
+Navigation:
+
+- CLI overview and examples: link:cli/index.adoc[Git CLI Index]
+- JavaScript APIs (gitweb):
+  * link:js/common-lib.adoc[common-lib.js]
+  * link:js/datetime.adoc[datetime.js]
+  * link:js/cookies.adoc[cookies.js]
+  * link:js/adjust-timezone.adoc[adjust-timezone.js]
+  * link:js/blame_incremental.adoc[blame_incremental.js]
+  * link:js/javascript-detection.adoc[javascript-detection.js]
+- Rust APIs: link:rust/libgit-rs.adoc[libgit-rs]
+- Python utilities: 
+  * link:python/import-zips.adoc[import-zips.py]
+  * link:python/git-p4.adoc[git-p4]
+- Quickstart: link:../docs/quickstart.adoc[Quickstart]
+
+Notes:
+
+- The C implementation of Git is extensively documented in `Documentation/technical/*` and individual manpages in `Documentation/*.adoc`. Those are the canonical references.
+- Paths in this guide are relative to the repository root.
